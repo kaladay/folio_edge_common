@@ -5,7 +5,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
 import java.util.Properties;
-
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
 import org.folio.edge.core.security.SecureStore.NotFoundException;
 import org.junit.Before;
@@ -19,11 +19,11 @@ public class EphemeralStoreTest {
   @Before
   public void setUp() throws Exception {
     props = new Properties();
-    props.setProperty(EphemeralStore.PROP_TENANTS, "dit ,dat, dot,done,empty");
-    props.setProperty("dit", "dit,dit_password");
-    props.setProperty("dat", "dat,dat_password");
-    props.setProperty("dot", "dot,dot_password");
-    props.setProperty("done", "done");
+    props.setProperty(EphemeralStore.PROP_TENANTS, "111 ,222, 333,444,empty");
+    props.setProperty("111", "dit,dit_password");
+    props.setProperty("222", "dat,dat_password");
+    props.setProperty("333", "dot,dot_password");
+    props.setProperty("444", "done");
 
     store = new EphemeralStore(props);
   }
@@ -43,6 +43,10 @@ public class EphemeralStoreTest {
 
   @Test
   public void testGet() throws Exception {
+    store.store.keySet().stream().map(Object::toString).forEach((String key) -> {
+      System.out.print("\n\n\nDEBUG: store has key: " + key + " with value: " + store.store.get(key) + "\n\n\n");
+    });
+
     assertEquals(4, store.store.size());
     assertEquals("dit_password", store.get(null, "dit", "dit"));
     assertEquals("dot_password", store.get(null, "dot", "dot"));
